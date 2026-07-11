@@ -13,5 +13,5 @@ A tiny practice project for learning the GitHub pull request workflow.
 python -m pytest test_greet.py
 ```
 
-Contributions are welcome! This repo is meant to recieve small, safe
+Contributions are welcome! This repo is meant to receive small, safe
 improvements like typo fixes or missing test cases.
