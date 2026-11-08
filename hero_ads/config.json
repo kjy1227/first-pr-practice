@@ -1,0 +1,53 @@
+{
+  "store": {
+    "name": "히어로보드게임카페 익산점",
+    "city": "익산",
+    "booking_url": "https://booking.naver.com/  (네이버 예약 링크로 교체)",
+    "place_url": "https://naver.me/  (네이버 플레이스 링크로 교체)"
+  },
+
+  "budget": {
+    "monthly_cap_krw": 200000,
+    "allocation": {
+      "naver": 0.6,
+      "meta": 0.3,
+      "daangn": 0.1
+    },
+    "comment": "월 상한은 절대값. 채널 합계 지출이 상한의 95%에 도달하면 모든 신규 등록을 막고, 100%에 도달하면 남은 광고를 전부 중지합니다."
+  },
+
+  "conversion": {
+    "primary": "naver_booking",
+    "comment": "전환 = 네이버 예약/플레이스 액션(예약·전화·길찾기). 네이버 검색광고는 전환추적 설정 시 API로 전환수를 받고, 메타/당근은 채널별 예약 링크 유입수를 data/bookings.csv 로 보정합니다.",
+    "tracked_channels": ["naver"],
+    "target_cpa_krw": 5000,
+    "value_per_booking_krw": 30000
+  },
+
+  "rules": {
+    "lookback_days": 7,
+    "min_impressions_for_ctr": 1000,
+    "min_ctr": {
+      "naver": 0.01,
+      "meta": 0.006,
+      "daangn": 0.005
+    },
+    "max_cpc_krw": {
+      "naver": 700,
+      "meta": 400,
+      "daangn": 400
+    },
+    "pause_if_zero_conv_spend_multiple": 2.0,
+    "pause_if_cpa_over_target_multiple": 2.0,
+    "min_spend_for_cpa_judgement_krw": 5000,
+    "winner_cpa_under_target_multiple": 0.7,
+    "max_new_ads_per_day": 2,
+    "protected_ids": []
+  },
+
+  "automation": {
+    "auto_pause": true,
+    "auto_create": false,
+    "comment": "auto_create=false: 신규 광고는 '승인 대기'로 리포트에 올리고, approvals.json 에서 승인된 것만 등록합니다. 메타 신규 광고는 항상 PAUSED 상태로 생성 후 승인 시 활성화합니다."
+  }
+}
